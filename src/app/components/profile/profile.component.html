@@ -1,0 +1,137 @@
+<section class="profile-section">
+  <h2>Driver Profiles</h2>
+  <p class="current-user">Current Logged In User: {{ currentUser }}</p>
+
+  @if (errorMessage) {
+    <p class="error-msg">{{ errorMessage }}</p>
+  }
+
+  @if (loading) {
+    <p>Loading driver profiles...</p>
+  } @else if (selectedProfile) {
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="profile-photo">
+          <img
+            [src]="getDetailImageUrl(selectedProfile)"
+            [alt]="selectedProfile.firstName + ' ' + selectedProfile.lastName"
+            (error)="onImageError($event, 'placeholder_400.jpg')"
+          />
+        </div>
+
+        <div class="profile-title">
+          <h1>{{ selectedProfile.firstName }} {{ selectedProfile.lastName }}</h1>
+          <span class="driver-badge">{{ selectedProfile.carType }}</span>
+          <p class="team-name">{{ selectedProfile.teamName }}</p>
+        </div>
+      </div>
+
+      <div class="profile-details">
+        <div class="detail-row">
+          <span class="label">First Name</span>
+          <span class="value">{{ selectedProfile.firstName }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Last Name</span>
+          <span class="value">{{ selectedProfile.lastName }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Team</span>
+          <span class="value">{{ selectedProfile.teamName }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Email</span>
+          <span class="value">{{ getEmail(selectedProfile) }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Car Type</span>
+          <span class="value">{{ selectedProfile.carType }}</span>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <button type="button" class="btn-back" (click)="backToList()">
+          Back to Driver Profiles
+        </button>
+        <a
+          [routerLink]="['/profiles/edit', selectedProfile.profileID]"
+          class="btn-back"
+        >
+          Edit
+        </a>
+      </div>
+    </div>
+  } @else {
+    <table class="profiles-table">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Team Name</th>
+          <th>Email Address</th>
+          <th>Car Type</th>
+          <th>Edit</th>
+          <th>Delete</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (profile of profiles; track profile.profileID) {
+          <tr>
+            <td>
+              @if (profile.imageName) {
+                <img
+                  [src]="getThumbnailUrl(profile)"
+                  alt="Profile"
+                  class="thumb-img"
+                  (error)="onImageError($event, 'placeholder_100.jpg')"
+                />
+              }
+            </td>
+            <td>{{ profile.firstName }}</td>
+            <td>{{ profile.lastName }}</td>
+            <td>{{ profile.teamName }}</td>
+            <td>{{ getEmail(profile) }}</td>
+            <td>{{ profile.carType }}</td>
+            <td>
+              <a
+                [routerLink]="['/profiles/edit', profile.profileID]"
+                class="btn-action"
+              >
+                EDIT
+              </a>
+            </td>
+            <td>
+              <button
+                type="button"
+                class="btn-action"
+                (click)="deleteProfile(profile)"
+              >
+                Delete
+              </button>
+            </td>
+            <td>
+              <button
+                type="button"
+                class="btn-action"
+                (click)="viewDetails(profile)"
+              >
+                DETAILS
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="9">No driver profiles found for this account.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="nav-links">
+      <a routerLink="/profiles/add" class="btn-add">Add New Driver Profile</a>
+      <a routerLink="/dashboard" class="btn-add">Dashboard</a>
+    </div>
+  }
+</section>

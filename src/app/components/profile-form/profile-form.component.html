@@ -1,0 +1,99 @@
+<section class="profile-form-container">
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Edit Driver Profile' : 'Add New Driver Profile' }}</h2>
+    <a routerLink="/profile" class="btn-secondary">Back to Profiles</a>
+  </div>
+
+  @if (errorMessage) {
+    <div class="alert-error">{{ errorMessage }}</div>
+  }
+
+  <form (ngSubmit)="onSubmit()" #profileForm="ngForm" class="driver-form" novalidate>
+    <div class="form-group">
+      <label for="firstName">First Name *</label>
+      <input
+        id="firstName"
+        name="firstName"
+        type="text"
+        [(ngModel)]="firstName"
+        required
+        placeholder="e.g., Mario"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="lastName">Last Name *</label>
+      <input
+        id="lastName"
+        name="lastName"
+        type="text"
+        [(ngModel)]="lastName"
+        required
+        placeholder="e.g., Calitri"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="teamName">Team Name</label>
+      <input
+        id="teamName"
+        name="teamName"
+        type="text"
+        [(ngModel)]="teamName"
+        placeholder="e.g., CAL-TECH Motorsports"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="emailAddress">Email Address</label>
+      <input
+        id="emailAddress"
+        name="emailAddress"
+        type="email"
+        [(ngModel)]="emailAddress"
+        placeholder="driver@example.com"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="carType">Car Type / Division</label>
+      <input
+        id="carType"
+        name="carType"
+        type="text"
+        [(ngModel)]="carType"
+        placeholder="e.g., Chevy Cobalt (#78) - Pure Stock"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="profileImage">Driver / Car Photo</label>
+      <input
+        #fileInput
+        id="profileImage"
+        name="profileImage"
+        type="file"
+        accept="image/*"
+        (change)="onFileSelected($event)"
+      />
+    </div>
+
+    @if (imagePreview) {
+      <div class="image-preview-box">
+        <span class="preview-label">Photo Preview</span>
+        <img [src]="imagePreview" alt="Driver or car preview" class="image-preview" />
+      </div>
+    }
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" [disabled]="saving">
+        @if (saving) {
+          Saving...
+        } @else {
+          {{ isEditMode ? 'Update Profile' : 'Save Profile' }}
+        }
+      </button>
+      <a routerLink="/profile" class="btn-cancel">Cancel</a>
+    </div>
+  </form>
+</section>

@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { RaceEventsComponent } from './race-events.component';
+import { RaceEventsComponent } from '../components/race-events/race-events.component';
 
 describe('RaceEventsComponent', () => {
   let component: RaceEventsComponent;
