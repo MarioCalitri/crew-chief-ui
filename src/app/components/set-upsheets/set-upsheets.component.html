@@ -1,0 +1,66 @@
+
+<section class="setup-container">
+  <h2>Setup Sheets</h2>
+
+  <div class="table-responsive">
+    <table class="setup-table">
+      <thead>
+        <tr>
+          <th>EVENT<br>NAME</th>
+          <th>TRACK<br>NAME</th>
+          <th>EVENT<br>DATE</th>
+          <th>TIRE SIZES<br>(LF/RF/LR/RR)</th>
+          <th>PRESSURES<br>(LF/RF/LR/RR)</th>
+          <th>FRONT<br>STAGGER</th>
+          <th>REAR<br>STAGGER</th>
+          <th>CROSS<br>WT<br>(%)</th>
+          <th>TOTAL<br>WT<br>(LBS)</th>
+          <th>UPDATE</th>
+          <th>DELETE</th>
+          <th>VIEW DETAILS</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (setup of setups(); track setup.id) {
+          <tr>
+            <td>{{ setup.eventName }}</td>
+            <td>{{ setup.trackName }}</td>
+            <td>{{ setup.eventDate }}</td>
+            <td>
+              {{ setup.tireSizes.lf }} / {{ setup.tireSizes.rf }} / 
+              {{ setup.tireSizes.lr }} / {{ setup.tireSizes.rr }}
+            </td>
+            <td>
+              {{ setup.pressures.lf | number:'1.1-1' }} 
+              {{ setup.pressures.rf | number:'1.1-1' }} 
+              {{ setup.pressures.lr | number:'1.1-1' }} 
+              {{ setup.pressures.rr | number:'1.1-1' }}
+            </td>
+            <td>{{ setup.frontStagger | number:'1.2-2' }}</td>
+            <td>{{ setup.rearStagger | number:'1.2-2' }}</td>
+            <td>{{ setup.crossWtPercent | number:'1.1-1' }}</td>
+            <td>{{ setup.totalWtLbs | number:'1.1-1' }}</td>
+            <td>
+              <button class="btn-red" (click)="onUpdate(setup.id)">Update</button>
+            </td>
+            <td>
+              <button class="btn-red" (click)="onDelete(setup.id)">Delete</button>
+            </td>
+            <td>
+              <button class="btn-red" (click)="onViewDetails(setup.id)">View Details</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="12" class="empty-msg">No setup sheets found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="bottom-actions">
+    <button class="btn-red btn-action" (click)="onAddNewSetup()">ADD NEW SETUP</button>
+    <button class="btn-red btn-action" (click)="onViewEventSummary()">View Event Summary</button>
+  </div>
+</section>

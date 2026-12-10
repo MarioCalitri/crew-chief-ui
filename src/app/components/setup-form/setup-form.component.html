@@ -1,0 +1,240 @@
+<section class="form-container">
+  <h2>{{ setupId() ? 'Update Setup Sheet' : 'Add New Setup Sheet' }}</h2>
+
+  @if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  }
+
+  <form [formGroup]="setupForm" (ngSubmit)="onSubmit()">
+    <div class="field">
+        <label for="eventName">Event Name</label>
+        <select id="eventName" formControlName="eventID">
+          <option [ngValue]="0" disabled>-- Select Race Event --</option>
+          @for (ev of events(); track ev.eventID ?? $index) {
+            <option [ngValue]="ev.eventID">
+              {{ ev.eventName }} ({{ ev.eventDate }})
+            </option>
+          }
+        </select>
+      
+
+      <div class="field">
+        <label for="trackName">Track Name</label>
+        <input id="trackName" type="text" formControlName="trackName" readonly />
+      </div>
+
+      <div class="field">
+        <label for="eventDate">Event Date</label>
+        <input id="eventDate" type="date" formControlName="eventDate" readonly />
+      </div>
+    </div>
+
+    <div class="corners-wrapper">
+      <!-- TIRE SIZES 2x2 -->
+      <div class="chassis-card" formGroupName="tireSizes">
+        <div class="card-header">
+          <h3>Tire Circumference</h3>
+          <span class="unit-pill">INCHES</span>
+        </div>
+
+        <div class="axle-label">FRONT AXLE</div>
+        <div class="corner-grid">
+          <div class="corner-box">
+            <span class="corner-tag">LF</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" (click)="adjustCorner('tireSizes', 'lf', -0.25)">−</button>
+              <input
+                type="text"
+                inputmode="decimal"
+                formControlName="lf"
+                (focus)="selectOnFocus($event)"
+              />
+              <button type="button" class="step-btn" (click)="adjustCorner('tireSizes', 'lf', 0.25)">+</button>
+            </div>
+          </div>
+
+          <div class="corner-box">
+            <span class="corner-tag">RF</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" (click)="adjustCorner('tireSizes', 'rf', -0.25)">−</button>
+              <input
+                type="text"
+                inputmode="decimal"
+                formControlName="rf"
+                (focus)="selectOnFocus($event)"
+              />
+              <button type="button" class="step-btn" (click)="adjustCorner('tireSizes', 'rf', 0.25)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="axle-label">REAR AXLE</div>
+        <div class="corner-grid">
+          <div class="corner-box">
+            <span class="corner-tag">LR</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" (click)="adjustCorner('tireSizes', 'lr', -0.25)">−</button>
+              <input
+                type="text"
+                inputmode="decimal"
+                formControlName="lr"
+                (focus)="selectOnFocus($event)"
+              />
+              <button type="button" class="step-btn" (click)="adjustCorner('tireSizes', 'lr', 0.25)">+</button>
+            </div>
+          </div>
+
+          <div class="corner-box">
+            <span class="corner-tag">RR</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" (click)="adjustCorner('tireSizes', 'rr', -0.25)">−</button>
+              <input
+                type="text"
+                inputmode="decimal"
+                formControlName="rr"
+                (focus)="selectOnFocus($event)"
+              />
+              <button type="button" class="step-btn" (click)="adjustCorner('tireSizes', 'rr', 0.25)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIRE PRESSURES 2x2 -->
+      <div class="chassis-card" formGroupName="pressures">
+        <div class="card-header">
+          <h3>Cold Pressures</h3>
+          <span class="unit-pill">PSI</span>
+        </div>
+
+        <div class="axle-label">FRONT AXLE</div>
+        <div class="corner-grid">
+          <div class="corner-box">
+            <span class="corner-tag">LF</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" (click)="adjustCorner('pressures', 'lf', -0.25)">−</button>
+              <input
+                type="text"
+                inputmode="decimal"
+                formControlName="lf"
+                (focus)="selectOnFocus($event)"
+              />
+              <button type="button" class="step-btn" (click)="adjustCorner('pressures', 'lf', 0.25)">+</button>
+            </div>
+          </div>
+
+          <div class="corner-box">
+            <span class="corner-tag">RF</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" (click)="adjustCorner('pressures', 'rf', -0.25)">−</button>
+              <input
+                type="text"
+                inputmode="decimal"
+                formControlName="rf"
+                (focus)="selectOnFocus($event)"
+              />
+              <button type="button" class="step-btn" (click)="adjustCorner('pressures', 'rf', 0.25)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="axle-label">REAR AXLE</div>
+        <div class="corner-grid">
+          <div class="corner-box">
+            <span class="corner-tag">LR</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" (click)="adjustCorner('pressures', 'lr', -0.25)">−</button>
+              <input
+                type="text"
+                inputmode="decimal"
+                formControlName="lr"
+                (focus)="selectOnFocus($event)"
+              />
+              <button type="button" class="step-btn" (click)="adjustCorner('pressures', 'lr', 0.25)">+</button>
+            </div>
+          </div>
+
+          <div class="corner-box">
+            <span class="corner-tag">RR</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" (click)="adjustCorner('pressures', 'rr', -0.25)">−</button>
+              <input
+                type="text"
+                inputmode="decimal"
+                formControlName="rr"
+                (focus)="selectOnFocus($event)"
+              />
+              <button type="button" class="step-btn" (click)="adjustCorner('pressures', 'rr', 0.25)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Stagger & Weight</h3>
+    <div class="grid-4">
+      <div class="field">
+        <label for="frontStagger">Front Stagger (Auto)</label>
+        <div class="input-with-unit">
+          <input
+            id="frontStagger"
+            type="text"
+            inputmode="decimal"
+            formControlName="frontStagger"
+            (focus)="selectOnFocus($event)"
+          />
+          <span>IN</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="rearStagger">Rear Stagger (Auto)</label>
+        <div class="input-with-unit">
+          <input
+            id="rearStagger"
+            type="text"
+            inputmode="decimal"
+            formControlName="rearStagger"
+            (focus)="selectOnFocus($event)"
+          />
+          <span>IN</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="crossWtPercent">Cross Wt</label>
+        <div class="input-with-unit">
+          <input
+            id="crossWtPercent"
+            type="text"
+            inputmode="decimal"
+            formControlName="crossWtPercent"
+            (focus)="selectOnFocus($event)"
+          />
+          <span>%</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="totalWtLbs">Total Wt</label>
+        <div class="input-with-unit">
+          <input
+            id="totalWtLbs"
+            type="text"
+            inputmode="decimal"
+            formControlName="totalWtLbs"
+            (focus)="selectOnFocus($event)"
+          />
+          <span>LBS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-red" [disabled]="isSubmitting()">
+        {{ setupId() ? 'Save Changes' : 'Create Setup' }}
+      </button>
+      <button type="button" class="btn-secondary" (click)="onCancel()">Cancel</button>
+    </div>
+  </form>
+</section>

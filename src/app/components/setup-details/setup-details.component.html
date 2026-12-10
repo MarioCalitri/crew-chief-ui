@@ -1,0 +1,88 @@
+<section class="details-container">
+  <div class="top-bar">
+    <h2>Setup Sheet Details</h2>
+    <div class="actions">
+      <button type="button" class="btn-red" (click)="onEdit()" [disabled]="!setup()">
+        Edit Setup
+      </button>
+      <button type="button" class="btn-secondary" (click)="onBack()">
+        Back to Setup Sheets
+      </button>
+    </div>
+  </div>
+
+  @if (isLoading()) {
+    <p class="status-msg">Loading setup details...</p>
+  } @else if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  } @else if (setup(); as s) {
+    <div class="panel">
+      <h3>Event Info</h3>
+      <div class="info-grid">
+        <div class="kv">
+          <span class="label">Event Name</span>
+          <span class="value">{{ s.eventName || '—' }}</span>
+        </div>
+        <div class="kv">
+          <span class="label">Track Name</span>
+          <span class="value">{{ s.trackName || '—' }}</span>
+        </div>
+        <div class="kv">
+          <span class="label">Event Date</span>
+          <span class="value">{{ s.eventDate || '—' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Tire Sizes (IN)</h3>
+        <div class="corner-grid">
+          <div class="kv"><span class="label">LF</span><span class="value">{{ s.tireSizes.lf }}</span></div>
+          <div class="kv"><span class="label">RF</span><span class="value">{{ s.tireSizes.rf }}</span></div>
+          <div class="kv"><span class="label">LR</span><span class="value">{{ s.tireSizes.lr }}</span></div>
+          <div class="kv"><span class="label">RR</span><span class="value">{{ s.tireSizes.rr }}</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Cold Pressures (PSI)</h3>
+        <div class="corner-grid">
+          <div class="kv"><span class="label">LF</span><span class="value">{{ s.pressures.lf }}</span></div>
+          <div class="kv"><span class="label">RF</span><span class="value">{{ s.pressures.rf }}</span></div>
+          <div class="kv"><span class="label">LR</span><span class="value">{{ s.pressures.lr }}</span></div>
+          <div class="kv"><span class="label">RR</span><span class="value">{{ s.pressures.rr }}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Corner Weights (LBS)</h3>
+        <div class="corner-grid">
+          <div class="kv"><span class="label">Weight LF</span><span class="value">{{ s.weightLF ?? 0 }}</span></div>
+          <div class="kv"><span class="label">Weight RF</span><span class="value">{{ s.weightRF ?? 0 }}</span></div>
+          <div class="kv"><span class="label">Weight LR</span><span class="value">{{ s.weightLR ?? 0 }}</span></div>
+          <div class="kv"><span class="label">Weight RR</span><span class="value">{{ s.weightRR ?? 0 }}</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Stagger, Balance & Drivetrain</h3>
+        <div class="corner-grid">
+          <div class="kv"><span class="label">Front Stagger</span><span class="value">{{ s.frontStagger }} IN</span></div>
+          <div class="kv"><span class="label">Rear Stagger</span><span class="value">{{ s.rearStagger }} IN</span></div>
+          <div class="kv"><span class="label">Left Weight</span><span class="value">{{ s.leftWeight ?? 0 }} LBS</span></div>
+          <div class="kv"><span class="label">Cross Wt</span><span class="value">{{ s.crossWtPercent }}%</span></div>
+          <div class="kv"><span class="label">Total Wt</span><span class="value">{{ s.totalWtLbs }} LBS</span></div>
+          <div class="kv"><span class="label">Gear Ratio</span><span class="value">{{ s.gearRatio || '—' }}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Notes</h3>
+      <p class="notes-box">{{ s.notes || 'No notes recorded.' }}</p>
+    </div>
+  }
+</section>

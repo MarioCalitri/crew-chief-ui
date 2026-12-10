@@ -1,0 +1,255 @@
+.form-container {
+  background-color: #161616;
+  color: #e0e0e0;
+  padding: 2rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+h2 {
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  color: #e53935;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  margin: 1.5rem 0 0.75rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 0.35rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+label {
+  font-size: 0.85rem;
+  color: #ccc;
+}
+
+input,
+select {
+  background-color: #222;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.95rem;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #e53935;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+
+.corners-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.chassis-card {
+  background-color: #1d1d1d;
+  border: 1px solid #303030;
+  border-top: 3px solid #e53935;
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.card-header h3 {
+  margin: 0;
+  border: none;
+  padding: 0;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.unit-pill {
+  background-color: #2c1616;
+  color: #e53935;
+  border: 1px solid #e53935;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+
+.axle-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #888;
+  letter-spacing: 0.08em;
+  margin: 0.85rem 0 0.45rem;
+}
+
+.corner-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.corner-box {
+  background-color: #141414;
+  border: 1px solid #2e2e2e;
+  border-radius: 6px;
+  padding: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.corner-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #e53935;
+  letter-spacing: 0.06em;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  background-color: #222;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stepper:focus-within {
+  border-color: #e53935;
+}
+
+.stepper input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.45rem 0.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-btn {
+  background-color: #2b2b2b;
+  color: #ffffff;
+  border: none;
+  width: 34px;
+  height: 36px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.step-btn:hover {
+  background-color: #e53935;
+}
+
+.input-with-unit {
+  display: flex;
+  align-items: center;
+  background-color: #222;
+  border: 1px solid #444;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.input-with-unit:focus-within {
+  border-color: #e53935;
+}
+
+.input-with-unit input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 700;
+}
+
+.input-with-unit span {
+  padding: 0 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #999;
+}
+
+.error-banner {
+  color: #ff6b6b;
+  background-color: #2b1414;
+  border: 1px solid #e53935;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.btn-red {
+  background-color: #e53935;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.65rem 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-red:hover:not(:disabled) {
+  background-color: #c62828;
+}
+
+.btn-red:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: #333;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.65rem 1.3rem;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: #444;
+}
