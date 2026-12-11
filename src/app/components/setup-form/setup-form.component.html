@@ -7,16 +7,15 @@
 
   <form [formGroup]="setupForm" (ngSubmit)="onSubmit()">
     <div class="field">
-        <label for="eventName">Event Name</label>
-        <select id="eventName" formControlName="eventID">
-          <option [ngValue]="0" disabled>-- Select Race Event --</option>
-          @for (ev of events(); track ev.eventID ?? $index) {
-            <option [ngValue]="ev.eventID">
-              {{ ev.eventName }} ({{ ev.eventDate }})
-            </option>
-          }
-        </select>
-      
+      <label for="eventName">Event Name</label>
+      <select id="eventName" formControlName="eventID">
+        <option [ngValue]="0" disabled>-- Select Race Event --</option>
+        @for (ev of events(); track ev.eventID ?? $index) {
+          <option [ngValue]="ev.eventID">
+            {{ ev.eventName }} ({{ ev.eventDate }})
+          </option>
+        }
+      </select>
 
       <div class="field">
         <label for="trackName">Track Name</label>
@@ -169,6 +168,76 @@
           </div>
         </div>
       </div>
+
+      <!-- CORNER WEIGHTS 2x2 -->
+      <div class="chassis-card" formGroupName="cornerWeights">
+        <div class="card-header">
+          <h3>Corner Weights</h3>
+          <span class="unit-pill">LBS</span>
+        </div>
+
+        <div class="axle-label">FRONT AXLE</div>
+        <div class="corner-grid">
+          <div class="corner-box">
+            <span class="corner-tag">LF</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" (click)="adjustCorner('cornerWeights', 'lf', -1)">−</button>
+              <input
+                type="text"
+                inputmode="decimal"
+                formControlName="lf"
+                (focus)="selectOnFocus($event)"
+              />
+              <button type="button" class="step-btn" (click)="adjustCorner('cornerWeights', 'lf', 1)">+</button>
+            </div>
+          </div>
+
+          <div class="corner-box">
+            <span class="corner-tag">RF</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" (click)="adjustCorner('cornerWeights', 'rf', -1)">−</button>
+              <input
+                type="text"
+                inputmode="decimal"
+                formControlName="rf"
+                (focus)="selectOnFocus($event)"
+              />
+              <button type="button" class="step-btn" (click)="adjustCorner('cornerWeights', 'rf', 1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="axle-label">REAR AXLE</div>
+        <div class="corner-grid">
+          <div class="corner-box">
+            <span class="corner-tag">LR</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" (click)="adjustCorner('cornerWeights', 'lr', -1)">−</button>
+              <input
+                type="text"
+                inputmode="decimal"
+                formControlName="lr"
+                (focus)="selectOnFocus($event)"
+              />
+              <button type="button" class="step-btn" (click)="adjustCorner('cornerWeights', 'lr', 1)">+</button>
+            </div>
+          </div>
+
+          <div class="corner-box">
+            <span class="corner-tag">RR</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" (click)="adjustCorner('cornerWeights', 'rr', -1)">−</button>
+              <input
+                type="text"
+                inputmode="decimal"
+                formControlName="rr"
+                (focus)="selectOnFocus($event)"
+              />
+              <button type="button" class="step-btn" (click)="adjustCorner('cornerWeights', 'rr', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <h3>Stagger & Weight</h3>
@@ -202,7 +271,7 @@
       </div>
 
       <div class="field">
-        <label for="crossWtPercent">Cross Wt</label>
+        <label for="crossWtPercent">Cross Wt (Auto)</label>
         <div class="input-with-unit">
           <input
             id="crossWtPercent"
@@ -216,7 +285,7 @@
       </div>
 
       <div class="field">
-        <label for="totalWtLbs">Total Wt</label>
+        <label for="totalWtLbs">Total Wt (Auto)</label>
         <div class="input-with-unit">
           <input
             id="totalWtLbs"
@@ -230,11 +299,19 @@
       </div>
     </div>
 
+    <div class="notes-section">
+      <label for="notes" class="section-heading">SETUP NOTES</label>
+      <textarea
+        id="notes"
+        formControlName="notes"
+        rows="4"
+        placeholder="Track conditions, handling feedback, chassis/shock adjustments..."
+      ></textarea>
+    </div>
+
     <div class="form-actions">
-      <button type="submit" class="btn-red" [disabled]="isSubmitting()">
-        {{ setupId() ? 'Save Changes' : 'Create Setup' }}
-      </button>
-      <button type="button" class="btn-secondary" (click)="onCancel()">Cancel</button>
+      <button type="submit" class="btn-save">Save Changes</button>
+      <button type="button" class="btn-cancel" (click)="onCancel()">Cancel</button>
     </div>
   </form>
 </section>

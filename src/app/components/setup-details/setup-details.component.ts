@@ -62,4 +62,24 @@ export class SetupDetailsComponent implements OnInit {
       this.router.navigate(['/setups/edit', current.id]);
     }
   }
+
+  leftWeightPercent(): number {
+    const s = this.setup();
+    if (!s) return 0;
+
+    const total =
+      Number(s.totalWtLbs) ||
+      ((Number(s.weightLF) || 0) +
+        (Number(s.weightRF) || 0) +
+        (Number(s.weightLR) || 0) +
+        (Number(s.weightRR) || 0));
+
+    const leftLbs = (Number(s.weightLF) || 0) + (Number(s.weightLR) || 0);
+    if (total > 0 && leftLbs > 0) {
+      return Number(((leftLbs / total) * 100).toFixed(1));
+    }
+
+    const rawLeft = Number(s.leftWeight) || 0;
+    return rawLeft <= 100 ? rawLeft : 0;
+  }
 }

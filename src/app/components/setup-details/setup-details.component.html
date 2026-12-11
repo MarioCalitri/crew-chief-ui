@@ -56,27 +56,19 @@
       </div>
     </div>
 
-    <div class="grid-2">
-      <div class="panel">
-        <h3>Corner Weights (LBS)</h3>
-        <div class="corner-grid">
-          <div class="kv"><span class="label">Weight LF</span><span class="value">{{ s.weightLF ?? 0 }}</span></div>
-          <div class="kv"><span class="label">Weight RF</span><span class="value">{{ s.weightRF ?? 0 }}</span></div>
-          <div class="kv"><span class="label">Weight LR</span><span class="value">{{ s.weightLR ?? 0 }}</span></div>
-          <div class="kv"><span class="label">Weight RR</span><span class="value">{{ s.weightRR ?? 0 }}</span></div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <h3>Stagger, Balance & Drivetrain</h3>
-        <div class="corner-grid">
-          <div class="kv"><span class="label">Front Stagger</span><span class="value">{{ s.frontStagger }} IN</span></div>
-          <div class="kv"><span class="label">Rear Stagger</span><span class="value">{{ s.rearStagger }} IN</span></div>
-          <div class="kv"><span class="label">Left Weight</span><span class="value">{{ s.leftWeight ?? 0 }} LBS</span></div>
-          <div class="kv"><span class="label">Cross Wt</span><span class="value">{{ s.crossWtPercent }}%</span></div>
-          <div class="kv"><span class="label">Total Wt</span><span class="value">{{ s.totalWtLbs }} LBS</span></div>
-          <div class="kv"><span class="label">Gear Ratio</span><span class="value">{{ s.gearRatio || '—' }}</span></div>
-        </div>
+    <div class="panel">
+      <h3>Corner Weights & Balance</h3>
+      <div class="corner-grid">
+        <div class="kv"><span class="label">Weight LF</span><span class="value">{{ s.weightLF ?? 0 }} LBS</span></div>
+        <div class="kv"><span class="label">Weight RF</span><span class="value">{{ s.weightRF ?? 0 }} LBS</span></div>
+        <div class="kv"><span class="label">Weight LR</span><span class="value">{{ s.weightLR ?? 0 }} LBS</span></div>
+        <div class="kv"><span class="label">Weight RR</span><span class="value">{{ s.weightRR ?? 0 }} LBS</span></div>
+        <div class="kv"><span class="label">Front Stagger</span><span class="value">{{ s.frontStagger }} IN</span></div>
+        <div class="kv"><span class="label">Rear Stagger</span><span class="value">{{ s.rearStagger }} IN</span></div>
+        <div class="kv"><span class="label">Left Weight</span><span class="value">{{ leftWeightPercent() }}%</span></div>
+        <div class="kv"><span class="label">Cross Wt</span><span class="value">{{ s.crossWtPercent }}%</span></div>
+        <div class="kv"><span class="label">Total Wt</span><span class="value">{{ s.totalWtLbs }} LBS</span></div>
+        <div class="kv"><span class="label">Gear Ratio</span><span class="value">{{ s.gearRatio || '—' }}</span></div>
       </div>
     </div>
 

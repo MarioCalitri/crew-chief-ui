@@ -1,8 +1,8 @@
 <section class="race-events-container">
-  <h2>Add Race Event</h2>
+  <h2>{{ editingEventId() ? 'Edit Race Event' : 'Add Race Event' }}</h2>
 
-  @if (errorMessage) {
-    <p class="error-banner">{{ errorMessage }}</p>
+  @if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
   }
 
   <form [formGroup]="eventForm" (ngSubmit)="onSubmit()" class="event-form">
@@ -26,25 +26,80 @@
       <textarea id="notes" rows="4" formControlName="notes"></textarea>
     </div>
 
-    <button type="submit" [disabled]="eventForm.invalid || isSubmitting">
-      {{ isSubmitting ? 'Saving...' : 'Save Event' }}
-    </button>
+    <div class="form-actions">
+      <button type="submit" [disabled]="eventForm.invalid || isSubmitting()">
+        {{ isSubmitting() ? 'Saving...' : (editingEventId() ? 'Update Event' : 'Save Event') }}
+      </button>
+
+      @if (editingEventId()) {
+        <button type="button" class="btn-cancel-edit" (click)="cancelEdit()">
+          Cancel Edit
+        </button>
+      }
+    </div>
   </form>
 
   <hr />
 
   <h2>Scheduled Race Events</h2>
 
-  @if (events.length === 0) {
+  @if (selectedEvent(); as ev) {
+    <div class="event-detail-panel">
+      <div class="detail-header">
+        <div>
+          <span class="detail-kicker">EVENT DETAILS</span>
+          <h3>{{ ev.eventName }}</h3>
+        </div>
+        <div class="detail-actions">
+          <button type="button" class="btn-edit-detail" (click)="startEdit(ev)">
+            Edit
+          </button>
+          <button type="button" class="btn-close-detail" (click)="clearSelectedEvent()">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-meta">
+        <div>
+          <span class="meta-label">Track Name</span>
+          <span class="meta-value">{{ ev.trackName || '—' }}</span>
+        </div>
+        <div>
+          <span class="meta-label">Event Date</span>
+          <span class="meta-value">{{ ev.eventDate || '—' }}</span>
+        </div>
+        <div>
+          <span class="meta-label">Event ID</span>
+          <span class="meta-value">#{{ ev.eventID }}</span>
+        </div>
+      </div>
+
+      <div class="detail-notes">
+        <span class="meta-label">Notes</span>
+        <p>{{ ev.notes || 'No notes recorded for this event.' }}</p>
+      </div>
+    </div>
+  }
+
+  @if (events().length === 0) {
     <p>No race events found.</p>
   } @else {
     <ul class="event-list">
-      @for (ev of events; track ev.eventID) {
-        <li class="event-card">
-          <strong>{{ ev.eventName }}</strong> — {{ ev.trackName }} ({{ ev.eventDate }})
-          @if (ev.notes) {
-            <p>{{ ev.notes }}</p>
-          }
+      @for (ev of events(); track ev.eventID) {
+        <li>
+          <button
+            type="button"
+            class="event-card"
+            [class.selected]="selectedEvent()?.eventID === ev.eventID"
+            (click)="selectEvent(ev)"
+          >
+            <strong>{{ ev.eventName }}</strong>
+            <span class="event-sub">{{ ev.trackName }} ({{ ev.eventDate }})</span>
+            @if (ev.notes) {
+              <p>{{ ev.notes }}</p>
+            }
+          </button>
         </li>
       }
     </ul>

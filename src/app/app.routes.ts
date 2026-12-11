@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { HomeComponent } from './home/home.component';
 import { RaceEventsComponent } from './components/race-events/race-events.component';
 import { ProfileComponent } from './components/profile/profile.component';
 import { ProfileFormComponent } from './components/profile-form/profile-form.component';
@@ -7,7 +8,7 @@ import { SetupFormComponent } from './components/setup-form/setup-form.component
 import { SetupDetailsComponent } from './components/setup-details/setup-details.component';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'events', pathMatch: 'full' },
+  { path: '', component: HomeComponent, pathMatch: 'full' },  
   { path: 'events', component: RaceEventsComponent },
   { path: 'profile', component: ProfileComponent },
   { path: 'setups', component: SetupSheetsComponent },

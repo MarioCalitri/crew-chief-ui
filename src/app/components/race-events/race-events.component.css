@@ -1,0 +1,339 @@
+.race-events-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  color: #ffffff;
+}
+
+.race-events-container h2 {
+  margin: 0 0 1.15rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  border-left: 4px solid #E10600;
+  padding-left: 0.65rem;
+}
+
+.error-banner {
+  background-color: rgba(225, 6, 0, 0.16);
+  border: 1px solid #E10600;
+  color: #ff9c99;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+}
+
+/* Add Event Form */
+.event-form {
+  background-color: #141414;
+  border: 1px solid #2a2a2a;
+  border-top: 3px solid #E10600;
+  border-radius: 8px;
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-row:nth-child(4) {
+  grid-column: 1 / -1;
+}
+
+.form-row label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #cccccc;
+}
+
+.form-row input,
+.form-row textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #0e0e0e;
+  color: #ffffff;
+  border: 1px solid #363636;
+  border-radius: 5px;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-color: #E10600;
+  box-shadow: 0 0 0 2px rgba(225, 6, 0, 0.22);
+}
+
+.form-row textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.event-form > button[type="submit"] {
+  grid-column: 1 / -1;
+  justify-self: start;
+  background-color: #E10600;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  padding: 0.7rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+.event-form > button[type="submit"]:hover:not(:disabled) {
+  background-color: #c20500;
+}
+
+.event-form > button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.race-events-container hr {
+  border: none;
+  border-top: 1px solid #262626;
+  margin: 2.25rem 0;
+}
+
+/* Selected Event Details Panel */
+.event-detail-panel {
+  background-color: #161616;
+  border: 1px solid #E10600;
+  border-left: 4px solid #E10600;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.detail-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #E10600;
+}
+
+.detail-header h3 {
+  margin: 0.15rem 0 0;
+  font-size: 1.3rem;
+  color: #ffffff;
+}
+
+.btn-close-detail {
+  background-color: #242424;
+  color: #ffffff;
+  border: 1px solid #444444;
+  border-radius: 4px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn-close-detail:hover {
+  background-color: #E10600;
+  border-color: #E10600;
+}
+
+.detail-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid #282828;
+  border-bottom: 1px solid #282828;
+}
+
+.meta-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9e9e9e;
+  margin-bottom: 0.25rem;
+}
+
+.meta-value {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.detail-notes {
+  margin-top: 0.85rem;
+}
+
+.detail-notes p {
+  margin: 0.25rem 0 0;
+  color: #dddddd;
+  line-height: 1.45;
+}
+
+/* Scheduled Race Events Grid */
+.event-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.event-list > li {
+  display: flex;
+}
+
+.event-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  text-align: left;
+  font-family: inherit;
+  background-color: #141414;
+  color: #ffffff;
+  border: 1px solid #2a2a2a;
+  border-left: 4px solid #E10600;
+  border-radius: 7px;
+  padding: 1rem 1.15rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-2px);
+  border-color: #555555;
+  background-color: #191919;
+}
+
+.event-card.selected {
+  border-color: #E10600;
+  background-color: #211414;
+}
+
+.event-card strong {
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.event-sub {
+  color: #cccccc;
+  font-size: 0.88rem;
+}
+
+.event-card p {
+  margin: 0.35rem 0 0;
+  color: #b5b5b5;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.form-actions > button[type="submit"] {
+  background-color: #E10600;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  padding: 0.7rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+.form-actions > button[type="submit"]:hover:not(:disabled) {
+  background-color: #c20500;
+}
+
+.form-actions > button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-cancel-edit {
+  background-color: #242424;
+  color: #ffffff;
+  border: 1px solid #444444;
+  border-radius: 5px;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn-cancel-edit:hover {
+  background-color: #323232;
+}
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-edit-detail {
+  background-color: #E10600;
+  color: #ffffff;
+  border: 1px solid #E10600;
+  border-radius: 4px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn-edit-detail:hover {
+  background-color: #c20500;
+}
+@media (max-width: 860px) {
+  .event-form,
+  .event-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .event-form,
+  .event-list {
+    grid-template-columns: 1fr;
+  }
+}

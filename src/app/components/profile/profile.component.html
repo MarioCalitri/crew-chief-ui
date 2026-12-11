@@ -95,12 +95,12 @@
             <td>{{ getEmail(profile) }}</td>
             <td>{{ profile.carType }}</td>
             <td>
-              <a
+              <button
                 [routerLink]="['/profiles/edit', profile.profileID]"
                 class="btn-action"
               >
                 EDIT
-              </a>
+            </button>
             </td>
             <td>
               <button
@@ -131,7 +131,7 @@
 
     <div class="nav-links">
       <a routerLink="/profiles/add" class="btn-add">Add New Driver Profile</a>
-      <a routerLink="/dashboard" class="btn-add">Dashboard</a>
+     <a routerLink="/" class="btn-dashboard">Dashboard</a>
     </div>
   }
 </section>

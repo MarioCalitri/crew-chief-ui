@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { EventService } from '../../services/event.service';
@@ -15,9 +15,11 @@ export class RaceEventsComponent implements OnInit {
   private fb = inject(FormBuilder);
   private eventService = inject(EventService);
 
-  events: RaceEvent[] = [];
-  errorMessage = '';
-  isSubmitting = false;
+  events = signal<RaceEvent[]>([]);
+  selectedEvent = signal<RaceEvent | null>(null);
+  editingEventId = signal<number | null>(null);
+  errorMessage = signal('');
+  isSubmitting = signal(false);
 
   eventForm = this.fb.group({
     eventName: ['', Validators.required],
@@ -33,37 +35,96 @@ export class RaceEventsComponent implements OnInit {
   loadEvents(): void {
     this.eventService.getEvents().subscribe({
       next: (data) => {
-        this.events = data;
+        this.events.set(data ?? []);
       },
       error: (err) => {
-        this.errorMessage = err.error?.error || 'Failed to load race events.';
+        this.errorMessage.set(err.error?.error || 'Failed to load race events.');
       }
     });
   }
 
+  selectEvent(ev: RaceEvent): void {
+    const current = this.selectedEvent();
+    if (current && current.eventID === ev.eventID) {
+      this.selectedEvent.set(null);
+    } else {
+      this.selectedEvent.set(ev);
+    }
+  }
+
+  clearSelectedEvent(): void {
+    this.selectedEvent.set(null);
+  }
+
+  startEdit(ev: RaceEvent): void {
+    this.editingEventId.set(ev.eventID ?? null);
+    this.selectedEvent.set(ev);
+    this.errorMessage.set('');
+    this.eventForm.patchValue({
+      eventName: ev.eventName,
+      trackName: ev.trackName,
+      eventDate: ev.eventDate,
+      notes: ev.notes ?? ''
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  cancelEdit(): void {
+    this.editingEventId.set(null);
+    this.errorMessage.set('');
+    this.eventForm.reset();
+  }
+
   onSubmit(): void {
-    if (this.eventForm.invalid || this.isSubmitting) return;
+    if (this.eventForm.invalid || this.isSubmitting()) return;
 
-    this.isSubmitting = true;
-    this.errorMessage = '';
+    this.isSubmitting.set(true);
+    this.errorMessage.set('');
 
+    const currentEditId = this.editingEventId();
     const payload: RaceEvent = {
+      ...(currentEditId != null ? { eventID: currentEditId } : {}),
       user_id: 1,
-      eventName: this.eventForm.value.eventName ?? '',
-      trackName: this.eventForm.value.trackName ?? '',
+      eventName: (this.eventForm.value.eventName ?? '').trim(),
+      trackName: (this.eventForm.value.trackName ?? '').trim(),
       eventDate: this.eventForm.value.eventDate ?? '',
-      notes: this.eventForm.value.notes ?? ''
+      notes: (this.eventForm.value.notes ?? '').trim()
     };
+
+    const updater = (this.eventService as {
+      updateEvent?: (id: number, ev: RaceEvent) => ReturnType<EventService['addEvent']>;
+    }).updateEvent;
+
+    if (currentEditId != null && typeof updater === 'function') {
+      updater.call(this.eventService, currentEditId, payload).subscribe({
+        next: (res) => {
+          const updatedEvent: RaceEvent = res?.event ?? payload;
+          this.events.update((list) =>
+            list.map((item) => (item.eventID === currentEditId ? updatedEvent : item))
+          );
+          this.selectedEvent.set(updatedEvent);
+          this.editingEventId.set(null);
+          this.eventForm.reset();
+          this.isSubmitting.set(false);
+        },
+        error: (err) => {
+          this.errorMessage.set(err.error?.error || 'Failed to update race event.');
+          this.isSubmitting.set(false);
+        }
+      });
+      return;
+    }
 
     this.eventService.addEvent(payload).subscribe({
       next: (res) => {
-        this.events = [res.event, ...this.events];
+        const createdEvent: RaceEvent = res?.event ?? payload;
+        this.events.update((list) => [createdEvent, ...list]);
         this.eventForm.reset();
-        this.isSubmitting = false;
+        this.isSubmitting.set(false);
       },
       error: (err) => {
-        this.errorMessage = err.error?.error || 'Failed to save race event.';
-        this.isSubmitting = false;
+        this.errorMessage.set(err.error?.error || 'Failed to save race event.');
+        this.isSubmitting.set(false);
       }
     });
   }

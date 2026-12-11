@@ -1,5 +1,27 @@
-<router-outlet />
-<nav class="navbar">
-  <a routerLink="/events" routerLinkActive="active">Race Events</a>
-  <a routerLink="/setups" routerLinkActive="active">Setup Sheets</a>
-</nav>
+<header class="top-navbar">
+  <div class="navbar-inner">
+    <a routerLink="/" class="brand">
+      <span class="brand-accent">CREW CHIEF</span>
+      <span class="car-tag">#78</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Home
+      </a>
+      <a routerLink="/events" routerLinkActive="active">
+        Race Events
+      </a>
+      <a routerLink="/setups" routerLinkActive="active">
+        Setup Sheets
+      </a>
+      <a routerLink="/profile" routerLinkActive="active">
+        Profile
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="app-shell">
+  <router-outlet></router-outlet>
+</main>

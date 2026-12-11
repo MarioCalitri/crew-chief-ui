@@ -45,16 +45,22 @@ export class SetupFormComponent implements OnInit {
       lr: [0, [Validators.required, Validators.min(0)]],
       rr: [0, [Validators.required, Validators.min(0)]]
     }),
+    cornerWeights: this.fb.nonNullable.group({
+      lf: [0, [Validators.required, Validators.min(0)]],
+      rf: [0, [Validators.required, Validators.min(0)]],
+      lr: [0, [Validators.required, Validators.min(0)]],
+      rr: [0, [Validators.required, Validators.min(0)]]
+    }),
     frontStagger: [0, Validators.required],
     rearStagger: [0, Validators.required],
     crossWtPercent: [0, [Validators.required, Validators.min(0), Validators.max(100)]],
-    totalWtLbs: [0, [Validators.required, Validators.min(0)]]
+    totalWtLbs: [0, [Validators.required, Validators.min(0)]],
+    notes: ['']
   });
 
   ngOnInit(): void {
     this.loadEvents();
 
-    // Only populate once an actual event (id > 0) is selected
     this.setupForm.controls.eventID.valueChanges.subscribe((selectedId) => {
       const id = Number(selectedId);
       if (!id) {
@@ -71,7 +77,7 @@ export class SetupFormComponent implements OnInit {
       }
     });
 
-    // Auto-calculate Front & Rear Stagger (RF - LF and RR - LR) when tire sizes change
+    // Auto-calculate Front & Rear Stagger when tire sizes change
     this.setupForm.controls.tireSizes.valueChanges.subscribe((tires) => {
       const lf = Number(tires.lf) || 0;
       const rf = Number(tires.rf) || 0;
@@ -87,6 +93,29 @@ export class SetupFormComponent implements OnInit {
       );
     });
 
+    // Auto-calculate Total Weight & Cross Weight % ((RF + LR) / Total * 100)
+    this.setupForm.controls.cornerWeights.valueChanges.subscribe((weights) => {
+      const lf = Number(weights.lf) || 0;
+      const rf = Number(weights.rf) || 0;
+      const lr = Number(weights.lr) || 0;
+      const rr = Number(weights.rr) || 0;
+
+      const total = lf + rf + lr + rr;
+      const leftPercent = total > 0 ? ((lf + lr) / total) * 100 : 0;
+      const crossPercent = total > 0 ? ((rf + lr) / total) * 100 : 0;
+
+      this.setupForm.patchValue(
+        {
+          totalWtLbs: Number(total.toFixed(1)),
+          crossWtPercent: Number(crossPercent.toFixed(2))
+        },
+        { emitEvent: false }
+      );
+
+      // Store leftPercent in payload on submit:
+      void leftPercent;
+    });
+
     // Load existing setup if editing (/setups/edit/:id)
     const idParam = this.route.snapshot.paramMap.get('id');
     if (idParam) {
@@ -95,16 +124,23 @@ export class SetupFormComponent implements OnInit {
       this.setupService.getSetupById(id).subscribe({
         next: (data) => {
           this.setupForm.patchValue({
-            eventID: (data as { eventID?: number }).eventID ?? 0,
+            eventID: data.eventID ?? 0,
             eventName: data.eventName,
             trackName: data.trackName,
             eventDate: data.eventDate,
             tireSizes: data.tireSizes,
             pressures: data.pressures,
+            cornerWeights: data.cornerWeights ?? {
+              lf: data.weightLF ?? 0,
+              rf: data.weightRF ?? 0,
+              lr: data.weightLR ?? 0,
+              rr: data.weightRR ?? 0
+            },
             frontStagger: data.frontStagger,
             rearStagger: data.rearStagger,
             crossWtPercent: data.crossWtPercent,
-            totalWtLbs: data.totalWtLbs
+            totalWtLbs: data.totalWtLbs,
+            notes: data.notes ?? ''
           });
         },
         error: () => {
@@ -121,7 +157,7 @@ export class SetupFormComponent implements OnInit {
     }
   }
 
-  adjustCorner(group: 'tireSizes' | 'pressures', corner: Corner, delta: number): void {
+  adjustCorner(group: 'tireSizes' | 'pressures' | 'cornerWeights', corner: Corner, delta: number): void {
     const control = this.setupForm.controls[group].controls[corner];
     const next = Math.max(0, Number(((Number(control.value) || 0) + delta).toFixed(2)));
     control.setValue(next);
@@ -144,6 +180,13 @@ export class SetupFormComponent implements OnInit {
     this.errorMessage.set(null);
 
     const raw = this.setupForm.getRawValue();
+    const lfWt = Number(raw.cornerWeights.lf) || 0;
+    const rfWt = Number(raw.cornerWeights.rf) || 0;
+    const lrWt = Number(raw.cornerWeights.lr) || 0;
+    const rrWt = Number(raw.cornerWeights.rr) || 0;
+    const totalWt = lfWt + rfWt + lrWt + rrWt;
+    const leftPercent = totalWt > 0 ? Number((((lfWt + lrWt) / totalWt) * 100).toFixed(1)) : 0;
+
     const payload = {
       ...raw,
       tireSizes: {
@@ -158,10 +201,22 @@ export class SetupFormComponent implements OnInit {
         lr: Number(raw.pressures.lr) || 0,
         rr: Number(raw.pressures.rr) || 0
       },
+      cornerWeights: {
+        lf: lfWt,
+        rf: rfWt,
+        lr: lrWt,
+        rr: rrWt
+      },
+      weightLF: lfWt,
+      weightRF: rfWt,
+      weightLR: lrWt,
+      weightRR: rrWt,
+      leftWeight: Number((lfWt + lrWt).toFixed(1)),
       frontStagger: Number(raw.frontStagger) || 0,
       rearStagger: Number(raw.rearStagger) || 0,
       crossWtPercent: Number(raw.crossWtPercent) || 0,
-      totalWtLbs: Number(raw.totalWtLbs) || 0
+      totalWtLbs: Number(raw.totalWtLbs) || 0,
+      notes: (raw.notes ?? '').trim()
     } as Omit<SetupSheet, 'id'>;
 
     const currentId = this.setupId();

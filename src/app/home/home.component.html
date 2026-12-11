@@ -1,0 +1,92 @@
+<section class="home-dashboard">
+  <header class="hero-banner">
+    <div class="hero-text">
+      <span class="badge">CAL-TECH MOTORSPORTS • #78</span>
+      <h1>Crew Chief Command Center</h1>
+      <p>Track chassis baselines, tire stagger, cold pressures, and race day schedules in one place.</p>
+    </div>
+    <div class="hero-actions">
+      <a routerLink="/setups/new" class="btn-primary">+ New Setup Sheet</a>
+      <a routerLink="/events" class="btn-secondary">Manage Events</a>
+    </div>
+  </header>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-label">Scheduled Events</span>
+      <span class="stat-value">{{ events().length }}</span>
+      <a routerLink="/events" class="stat-link">View Race Schedule →</a>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">Saved Setup Sheets</span>
+      <span class="stat-value">{{ setups().length }}</span>
+      <a routerLink="/setups" class="stat-link">Browse All Setups →</a>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">Driver & Car Profile</span>
+      <span class="stat-value">#78</span>
+      <a routerLink="/profile" class="stat-link">Open Profile →</a>
+    </div>
+  </div>
+
+  <div class="hub-grid">
+    <article class="hub-panel">
+      <div class="panel-header">
+        <h2>Latest Setup Baseline</h2>
+        <a routerLink="/setups" class="panel-link">All Setups</a>
+      </div>
+
+      @if (latestSetup(); as setup) {
+        <div class="highlight-box">
+          <div class="highlight-title">
+            <strong>{{ setup.eventName || 'Untitled Event' }}</strong>
+            <span>{{ setup.trackName }} • {{ setup.eventDate }}</span>
+          </div>
+          <div class="mini-metrics">
+            <div>
+              <span class="metric-label">Front Stagger</span>
+              <span class="metric-val">{{ setup.frontStagger }} IN</span>
+            </div>
+            <div>
+              <span class="metric-label">Rear Stagger</span>
+              <span class="metric-val">{{ setup.rearStagger }} IN</span>
+            </div>
+            <div>
+              <span class="metric-label">Cross Wt</span>
+              <span class="metric-val">{{ setup.crossWtPercent }}%</span>
+            </div>
+            <div>
+              <span class="metric-label">Total Wt</span>
+              <span class="metric-val">{{ setup.totalWtLbs }} LBS</span>
+            </div>
+          </div>
+          <a [routerLink]="['/setups', setup.id]" class="btn-outline">View Full Setup Details</a>
+        </div>
+      } @else {
+        <p class="empty-text">No setup sheets recorded yet. Create your first baseline to see it here.</p>
+      }
+    </article>
+
+    <article class="hub-panel">
+      <div class="panel-header">
+        <h2>Race Events</h2>
+        <a routerLink="/events" class="panel-link">All Events</a>
+      </div>
+
+      @if (nextEvent(); as ev) {
+        <div class="highlight-box">
+          <div class="highlight-title">
+            <strong>{{ ev.eventName }}</strong>
+            <span>{{ ev.trackName }} • {{ ev.eventDate }}</span>
+          </div>
+          <p class="event-sub">Ready to log tire circumferences, cold pressures, and stagger for this event.</p>
+          <a routerLink="/setups/new" class="btn-outline">Log Setup for Event</a>
+        </div>
+      } @else {
+        <p class="empty-text">No race events scheduled yet. Add an event to get started.</p>
+      }
+    </article>
+  </div>
+</section>

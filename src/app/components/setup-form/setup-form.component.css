@@ -253,3 +253,37 @@ input[type='number']::-webkit-outer-spin-button {
 .btn-secondary:hover {
   background-color: #444;
 }
+.notes-section {
+  width: 100%;
+  margin-top: 1.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.notes-section .section-heading {
+  color: #e10600;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.notes-section textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #141414;
+  color: #ffffff;
+  border: 1px solid #303030;
+  border-radius: 4px;
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+}
+
+.notes-section textarea:focus {
+  outline: none;
+  border-color: #e10600;
+}
