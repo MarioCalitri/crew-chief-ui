@@ -54,6 +54,14 @@
           <button type="button" class="btn-edit-detail" (click)="startEdit(ev)">
             Edit
           </button>
+          <button
+            type="button"
+            class="btn-delete-event"
+            [disabled]="deletingEventId() === ev.eventID"
+            (click)="deleteEvent(ev, $event)"
+          >
+            {{ deletingEventId() === ev.eventID ? 'Deleting...' : 'Delete' }}
+          </button>
           <button type="button" class="btn-close-detail" (click)="clearSelectedEvent()">
             Close
           </button>

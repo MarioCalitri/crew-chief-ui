@@ -241,64 +241,47 @@
     </div>
 
     <h3>Stagger & Weight</h3>
-    <div class="grid-4">
+    <div class="calc-grid">
       <div class="field">
-        <label for="frontStagger">Front Stagger (Auto)</label>
-        <div class="input-with-unit">
-          <input
-            id="frontStagger"
-            type="text"
-            inputmode="decimal"
-            formControlName="frontStagger"
-            (focus)="selectOnFocus($event)"
-          />
-          <span>IN</span>
+        <label>Front Stagger (Auto)</label>
+        <div class="calc-readout" aria-readonly="true">
+          <span>{{ setupForm.controls.frontStagger.value | number:'1.2-2' }}</span>
+          <span class="unit">IN</span>
         </div>
       </div>
 
       <div class="field">
-        <label for="rearStagger">Rear Stagger (Auto)</label>
-        <div class="input-with-unit">
-          <input
-            id="rearStagger"
-            type="text"
-            inputmode="decimal"
-            formControlName="rearStagger"
-            (focus)="selectOnFocus($event)"
-          />
-          <span>IN</span>
+        <label>Rear Stagger (Auto)</label>
+        <div class="calc-readout" aria-readonly="true">
+          <span>{{ setupForm.controls.rearStagger.value | number:'1.2-2' }}</span>
+          <span class="unit">IN</span>
         </div>
       </div>
 
       <div class="field">
-        <label for="crossWtPercent">Cross Wt (Auto)</label>
-        <div class="input-with-unit">
-          <input
-            id="crossWtPercent"
-            type="text"
-            inputmode="decimal"
-            formControlName="crossWtPercent"
-            (focus)="selectOnFocus($event)"
-          />
-          <span>%</span>
+        <label>Left Side Wt (Auto)</label>
+        <div class="calc-readout" aria-readonly="true">
+          <span>{{ setupForm.controls.leftWtPercent.value | number:'1.1-1' }}</span>
+          <span class="unit">%</span>
         </div>
       </div>
 
       <div class="field">
-        <label for="totalWtLbs">Total Wt (Auto)</label>
-        <div class="input-with-unit">
-          <input
-            id="totalWtLbs"
-            type="text"
-            inputmode="decimal"
-            formControlName="totalWtLbs"
-            (focus)="selectOnFocus($event)"
-          />
-          <span>LBS</span>
+        <label>Cross Wt (Auto)</label>
+        <div class="calc-readout" aria-readonly="true">
+          <span>{{ setupForm.controls.crossWtPercent.value | number:'1.1-1' }}</span>
+          <span class="unit">%</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Total Wt (Auto)</label>
+        <div class="calc-readout" aria-readonly="true">
+          <span>{{ setupForm.controls.totalWtLbs.value | number:'1.0-1' }}</span>
+          <span class="unit">LBS</span>
         </div>
       </div>
     </div>
-
     <div class="notes-section">
       <label for="notes" class="section-heading">SETUP NOTES</label>
       <textarea

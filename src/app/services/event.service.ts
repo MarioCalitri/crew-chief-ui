@@ -20,4 +20,9 @@ export class EventService {
       event
     );
   }
+deleteEvent(id: number): Observable<void> {
+  return this.http.delete<void>(`${this.apiUrl}/delete_events.php`, {
+    params: { id: String(id) },
+  });
+}
 }

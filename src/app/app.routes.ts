@@ -6,6 +6,7 @@ import { ProfileFormComponent } from './components/profile-form/profile-form.com
 import { SetupSheetsComponent } from './components/set-upsheets/set-upsheets.component';
 import { SetupFormComponent } from './components/setup-form/setup-form.component';
 import { SetupDetailsComponent } from './components/setup-details/setup-details.component';
+import { LapTimesComponent } from './components/lap-times/lap-times.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent, pathMatch: 'full' },  
@@ -16,5 +17,6 @@ export const routes: Routes = [
   { path: 'setups/edit/:id', component: SetupFormComponent },
   { path: 'setups/:id', component: SetupDetailsComponent },
   { path: 'profiles/add', component: ProfileFormComponent },
-  { path: 'profiles/edit/:id', component: ProfileFormComponent }
+  { path: 'profiles/edit/:id', component: ProfileFormComponent },
+  { path: 'lap-times', component: LapTimesComponent }
 ];

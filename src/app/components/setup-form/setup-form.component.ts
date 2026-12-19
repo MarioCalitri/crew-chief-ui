@@ -53,6 +53,7 @@ export class SetupFormComponent implements OnInit {
     }),
     frontStagger: [0, Validators.required],
     rearStagger: [0, Validators.required],
+    leftWtPercent: [0, [Validators.required, Validators.min(0), Validators.max(100)]],
     crossWtPercent: [0, [Validators.required, Validators.min(0), Validators.max(100)]],
     totalWtLbs: [0, [Validators.required, Validators.min(0)]],
     notes: ['']
@@ -93,7 +94,7 @@ export class SetupFormComponent implements OnInit {
       );
     });
 
-    // Auto-calculate Total Weight & Cross Weight % ((RF + LR) / Total * 100)
+    // Auto-calculate Total Weight, Left Side % & Cross Weight %
     this.setupForm.controls.cornerWeights.valueChanges.subscribe((weights) => {
       const lf = Number(weights.lf) || 0;
       const rf = Number(weights.rf) || 0;
@@ -107,13 +108,11 @@ export class SetupFormComponent implements OnInit {
       this.setupForm.patchValue(
         {
           totalWtLbs: Number(total.toFixed(1)),
+          leftWtPercent: Number(leftPercent.toFixed(2)),
           crossWtPercent: Number(crossPercent.toFixed(2))
         },
         { emitEvent: false }
       );
-
-      // Store leftPercent in payload on submit:
-      void leftPercent;
     });
 
     // Load existing setup if editing (/setups/edit/:id)
@@ -123,6 +122,20 @@ export class SetupFormComponent implements OnInit {
       this.setupId.set(id);
       this.setupService.getSetupById(id).subscribe({
         next: (data) => {
+          const weights = data.cornerWeights ?? {
+            lf: data.weightLF ?? 0,
+            rf: data.weightRF ?? 0,
+            lr: data.weightLR ?? 0,
+            rr: data.weightRR ?? 0
+          };
+          const total =
+            (Number(weights.lf) || 0) +
+            (Number(weights.rf) || 0) +
+            (Number(weights.lr) || 0) +
+            (Number(weights.rr) || 0);
+          const leftPercent =
+            total > 0 ? (((Number(weights.lf) || 0) + (Number(weights.lr) || 0)) / total) * 100 : 0;
+
           this.setupForm.patchValue({
             eventID: data.eventID ?? 0,
             eventName: data.eventName,
@@ -130,14 +143,10 @@ export class SetupFormComponent implements OnInit {
             eventDate: data.eventDate,
             tireSizes: data.tireSizes,
             pressures: data.pressures,
-            cornerWeights: data.cornerWeights ?? {
-              lf: data.weightLF ?? 0,
-              rf: data.weightRF ?? 0,
-              lr: data.weightLR ?? 0,
-              rr: data.weightRR ?? 0
-            },
+            cornerWeights: weights,
             frontStagger: data.frontStagger,
             rearStagger: data.rearStagger,
+            leftWtPercent: Number(leftPercent.toFixed(2)),
             crossWtPercent: data.crossWtPercent,
             totalWtLbs: data.totalWtLbs,
             notes: data.notes ?? ''
@@ -184,8 +193,6 @@ export class SetupFormComponent implements OnInit {
     const rfWt = Number(raw.cornerWeights.rf) || 0;
     const lrWt = Number(raw.cornerWeights.lr) || 0;
     const rrWt = Number(raw.cornerWeights.rr) || 0;
-    const totalWt = lfWt + rfWt + lrWt + rrWt;
-    const leftPercent = totalWt > 0 ? Number((((lfWt + lrWt) / totalWt) * 100).toFixed(1)) : 0;
 
     const payload = {
       ...raw,

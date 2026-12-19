@@ -64,4 +64,24 @@ export class SetupSheetsComponent implements OnInit {
   onViewEventSummary(): void {
     this.router.navigate(['/events/summary']);
   }
+
+
+
+  getLeftSidePercent(setup: SetupSheet): number | null {
+    const total = Number(setup.totalWtLbs ?? 0);
+    if (!Number.isFinite(total) || total <= 0) {
+      return null;
+    }
+
+    const left =
+      setup.leftWeight != null
+        ? Number(setup.leftWeight)
+        : Number(setup.weightLF ?? 0) + Number(setup.weightLR ?? 0);
+
+    if (!Number.isFinite(left)) {
+      return null;
+    }
+
+    return Number(((left / total) * 100).toFixed(1));
+  }
 }

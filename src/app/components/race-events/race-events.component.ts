@@ -75,6 +75,37 @@ export class RaceEventsComponent implements OnInit {
     this.eventForm.reset();
   }
 
+deletingEventId = signal<number | null>(null);
+
+  deleteEvent(ev: RaceEvent, clickEvent: Event): void {
+    clickEvent.stopPropagation();
+
+    const id = ev.eventID;
+    if (id == null) return;
+
+    const confirmed = window.confirm(`Delete "${ev.eventName}"? This cannot be undone.`);
+    if (!confirmed) return;
+
+    this.deletingEventId.set(id);
+    this.errorMessage.set('');
+
+    this.eventService.deleteEvent(id).subscribe({
+      next: () => {
+        this.events.update((list) => list.filter((item) => item.eventID !== id));
+        if (this.selectedEvent()?.eventID === id) {
+          this.selectedEvent.set(null);
+        }
+        if (this.editingEventId() === id) {
+          this.cancelEdit();
+        }
+        this.deletingEventId.set(null);
+      },
+      error: (err) => {
+        this.errorMessage.set(err.error?.error || 'Failed to delete race event.');
+        this.deletingEventId.set(null);
+      }
+    });
+  }
   onSubmit(): void {
     if (this.eventForm.invalid || this.isSubmitting()) return;
 

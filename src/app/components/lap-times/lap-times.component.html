@@ -1,0 +1,102 @@
+<section class="lap-times-page">
+  <header class="page-header">
+    <div>
+      <h1>Lap Times</h1>
+      @if (currentSession) {
+        <p class="subtitle">
+          {{ currentSession.track }} — Car #{{ currentSession.carNumber }}
+          ({{ currentSession.date }})
+        </p>
+      }
+    </div>
+
+    <div class="session-picker">
+      <label for="sessionSelect">Session</label>
+      <select
+        id="sessionSelect"
+        [(ngModel)]="selectedSessionIndex"
+        class="session-select"
+      >
+        @for (session of sessions; track session.eventId; let i = $index) {
+          <option [value]="i">
+            {{ session.sessionName }} • {{ session.date }}
+          </option>
+        }
+      </select>
+    </div>
+  </header>
+
+  @if (currentSession) {
+    <div class="summary-grid">
+      <div class="stat-card best-lap-card">
+        <span class="stat-label">Best Lap</span>
+        <span class="stat-value highlight">
+          @if (bestLap) {
+            {{ bestLap.timeSeconds | number: '1.3-3' }}s
+            <span class="best-lap-num">(Lap {{ bestLap.lapNumber }})</span>
+          } @else {
+            --
+          }
+        </span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Avg Green Lap</span>
+        <span class="stat-value">
+          {{ averageGreenLap !== null ? (averageGreenLap | number: '1.3-3') + 's' : '--' }}
+        </span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Total Laps</span>
+        <span class="stat-value">{{ currentSession.laps.length }}</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Consistency (Spread)</span>
+        <span class="stat-value">
+          {{ consistencySpread !== null ? (consistencySpread | number: '1.3-3') + 's' : '--' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="laps-table">
+        <thead>
+          <tr>
+            <th>Lap #</th>
+            <th>Time</th>
+            <th>Delta</th>
+            <th>Status</th>
+            <th>Timestamp</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (lap of currentSession.laps; track lap.lapNumber) {
+            <tr
+              [class.best-lap-row]="isBestLap(lap)"
+              [class.yellow-flag-row]="lap.flagStatus === 'Yellow'"
+            >
+              <td>{{ lap.lapNumber }}</td>
+              <td class="mono">{{ lap.timeSeconds | number: '1.3-3' }}s</td>
+              <td class="mono">{{ getDelta(lap.timeSeconds) }}</td>
+              <td>
+                <span
+                  class="flag-badge"
+                  [class.flag-green]="lap.flagStatus === 'Green'"
+                  [class.flag-yellow]="lap.flagStatus === 'Yellow'"
+                  [class.flag-checkered]="lap.flagStatus === 'Checkered'"
+                >
+                  {{ lap.flagStatus ?? 'Green' }}
+                </span>
+              </td>
+              <td class="mono">{{ lap.timestamp }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="empty-state">No timing sessions available.</p>
+  }
+</section>

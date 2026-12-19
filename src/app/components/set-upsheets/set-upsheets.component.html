@@ -13,6 +13,7 @@
           <th>PRESSURES<br>(LF/RF/LR/RR)</th>
           <th>FRONT<br>STAGGER</th>
           <th>REAR<br>STAGGER</th>
+          <th>LEFT<br>WT<br>(%)</th>
           <th>CROSS<br>WT<br>(%)</th>
           <th>TOTAL<br>WT<br>(LBS)</th>
           <th>UPDATE</th>
@@ -38,6 +39,7 @@
             </td>
             <td>{{ setup.frontStagger | number:'1.2-2' }}</td>
             <td>{{ setup.rearStagger | number:'1.2-2' }}</td>
+            <td>{{ getLeftSidePercent(setup) !== null ? (getLeftSidePercent(setup) | number: '1.1-1') + '%': '--' }}</td>
             <td>{{ setup.crossWtPercent | number:'1.1-1' }}</td>
             <td>{{ setup.totalWtLbs | number:'1.1-1' }}</td>
             <td>
